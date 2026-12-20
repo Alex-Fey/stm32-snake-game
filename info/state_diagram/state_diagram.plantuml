@@ -1,0 +1,24 @@
+@startuml
+
+state "Welcome Screen" as Welcome #999999
+[*] --> Welcome
+Welcome --> Countdown : joystick\npressed
+
+state Countdown #ffff99
+Countdown --> Welcome : joystick\npressed
+Countdown --> Init : countdown\ncomplete
+
+state "Initializing Game" as Init #9999ff
+Init --> Playing : initialization\ncomplete
+
+state "Playing Game" as Playing #99ff99
+Playing --> Welcome : joystick\npressed
+Playing --> Death : snake collides\nwith itself\nor the wall
+
+state "Death Animation" as Death #ffbb99
+Death --> LoseScreen : duration\npassed
+
+state "Lose Screen" as LoseScreen #ff9999
+LoseScreen --> Welcome : joystick\npressed
+
+@enduml
